@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.22
+# syntax=docker/dockerfile:1.29
 # -- Build Stage --
 FROM ghcr.io/astral-sh/uv:python3.14-alpine AS builder
 
