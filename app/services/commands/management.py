@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from contextlib import suppress
 
 import discord
 
@@ -10,6 +11,7 @@ from app.db.session import session_maker
 from app.i18n.marker import _
 from app.services.modlog import send_mod_log
 from app.ui.views.setup_view import SetupView
+from app.utils.confs.enums import ModLogAction
 
 # Discord shows at most 25 suggestions.
 MAX_SHORTCUTS = 25
@@ -180,3 +182,107 @@ class ManagementService:
                 _("None yet. Add one with `/reason add`, then type its name.")
             )
         await interaction.followup.send(embed=embed, ephemeral=True)
+
+    # CHANNEL LOCKS
+    async def _channel_error(
+        self, interaction: discord.Interaction, msgid: str
+    ) -> None:
+        await interaction.followup.send(
+            embed=self.bot.embed_factory.error_embed(msgid), ephemeral=True
+        )
+
+    async def _lock(
+        self,
+        interaction: discord.Interaction,
+        channel: discord.TextChannel | None,
+        reason: str,
+    ) -> None:
+        await self._set_lock(interaction, channel, reason, lock=True)
+
+    async def _unlock(
+        self,
+        interaction: discord.Interaction,
+        channel: discord.TextChannel | None,
+        reason: str,
+    ) -> None:
+        await self._set_lock(interaction, channel, reason, lock=False)
+
+    async def _set_lock(
+        self,
+        interaction: discord.Interaction,
+        channel: discord.TextChannel | None,
+        reason: str,
+        *,
+        lock: bool,
+    ) -> None:
+        guild = interaction.guild
+        assert guild is not None
+        assert isinstance(interaction.user, discord.Member)
+        await interaction.response.defer(ephemeral=True)
+
+        target = channel or interaction.channel
+        if not isinstance(target, discord.TextChannel):
+            await self._channel_error(
+                interaction, _("Only text channels can be locked.")
+            )
+            return
+        if not target.permissions_for(interaction.user).manage_channels:
+            await self._channel_error(interaction, _("You can't manage that channel."))
+            return
+
+        overwrite = target.overwrites_for(guild.default_role)
+        if lock == (overwrite.send_messages is False):
+            await self._channel_error(
+                interaction,
+                _("This channel is already locked.")
+                if lock
+                else _("This channel is not locked."),
+            )
+            return
+
+        action = ModLogAction.LOCK if lock else ModLogAction.UNLOCK
+        notice_embed = self.bot.log_embeds.channel_embed(
+            action, target, interaction.user, reason
+        )
+        notice: discord.Message | None = None
+        try:
+            if lock:
+                # Once locked, the bot may not be able to post here itself.
+                notice = await target.send(embed=notice_embed)
+            async with session_maker() as session, session.begin():
+                config = await ModSettingsService.get_guild_config(session, guild.id)
+                await session.refresh(config, with_for_update=True)
+                locked = dict(config.locked_channels)
+                if lock:
+                    locked[str(target.id)] = overwrite.send_messages
+                    overwrite.send_messages = False
+                else:
+                    overwrite.send_messages = locked.pop(str(target.id), None)
+                config.locked_channels = locked
+                await target.set_permissions(
+                    guild.default_role,
+                    overwrite=None if overwrite.is_empty() else overwrite,
+                    reason=f"{interaction.user.name} : {reason}"[:512],
+                )
+        except Exception as e:
+            self.bot.logger.error(f"{action.name} failed: {e}")
+            if notice:
+                with suppress(discord.HTTPException):
+                    await notice.delete()
+            await self._channel_error(
+                interaction,
+                _("I don't have permission to do that.")
+                if isinstance(e, discord.Forbidden)
+                else _("Something went wrong."),
+            )
+            return
+
+        if not lock:
+            with suppress(discord.HTTPException):
+                await target.send(embed=notice_embed)
+        embed = self.bot.embed_factory.success_embed(
+            _("Locked %(channel)s.") if lock else _("Unlocked %(channel)s."),
+            channel=target.mention,
+        )
+        await interaction.followup.send(embed=embed, ephemeral=True)
+        await send_mod_log(self.bot, guild, notice_embed)

@@ -158,6 +158,52 @@ class Management(commands.Cog):
     async def _reason_list(self, interaction: discord.Interaction) -> None:
         await self.service._reason_list(interaction)
 
+    @app_commands.command(
+        name="lock",
+        description=app_commands.locale_str(
+            _("Stop members from sending messages in a channel.")
+        ),
+    )
+    @app_commands.guild_only()
+    @app_commands.checks.has_permissions(manage_channels=True)
+    @app_commands.checks.bot_has_permissions(manage_roles=True)
+    @app_commands.describe(
+        channel=app_commands.locale_str(
+            _("The channel to lock. (Defaults to this one)")
+        ),
+        reason=app_commands.locale_str(_("Your reason to lock it. (Optional)")),
+    )
+    async def lock(
+        self,
+        interaction: discord.Interaction,
+        channel: discord.TextChannel | None = None,
+        reason: app_commands.Range[str, 1, 500] = "No reason provided.",
+    ) -> None:
+        await self.service._lock(interaction, channel, reason)
+
+    @app_commands.command(
+        name="unlock",
+        description=app_commands.locale_str(
+            _("Let members send messages in a channel again.")
+        ),
+    )
+    @app_commands.guild_only()
+    @app_commands.checks.has_permissions(manage_channels=True)
+    @app_commands.checks.bot_has_permissions(manage_roles=True)
+    @app_commands.describe(
+        channel=app_commands.locale_str(
+            _("The channel to unlock. (Defaults to this one)")
+        ),
+        reason=app_commands.locale_str(_("Your reason to unlock it. (Optional)")),
+    )
+    async def unlock(
+        self,
+        interaction: discord.Interaction,
+        channel: discord.TextChannel | None = None,
+        reason: app_commands.Range[str, 1, 500] = "No reason provided.",
+    ) -> None:
+        await self.service._unlock(interaction, channel, reason)
+
 
 async def setup(bot: Carbon):
     bot.add_view(WelcomeView(bot))
