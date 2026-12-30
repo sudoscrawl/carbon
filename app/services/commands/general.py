@@ -123,6 +123,14 @@ class GeneralService:
             if usage:
                 embed.add_field_i18n(_("Usage"), usage)
 
+            if isinstance(cmd_obj, discord.app_commands.Group):
+                for subcommand in cmd_obj.commands:
+                    embed.add_field(
+                        name=f"`/{subcommand.qualified_name}`",
+                        value=subcommand.description,
+                        inline=False,
+                    )
+
             await interaction.response.send_message(embed=embed)
             return
 
