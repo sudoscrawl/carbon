@@ -1,9 +1,12 @@
+import asyncio
 import os
 
 import pytest
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
+from app.db.models.guild import Guild
+from app.db.services.appeal_service import AppealService
 from app.db.services.caselog_service import CaseLogService
 from app.db.services.modsettings_service import ModSettingsService
 from app.utils.confs.enums import ActionType
@@ -74,3 +77,25 @@ async def test_reason_shortcut_is_expanded(session):
     expand = ModSettingsService.expand_reason
     assert await expand(session, 1, " Spam ") == "Spamming links"
     assert await expand(session, 1, "spam again") == "spam again"
+
+
+@pytest.mark.parametrize(
+    "get_config", [ModSettingsService.get_guild_config, AppealService.get_config]
+)
+async def test_first_use_by_several_commands_at_once(get_config):
+    guild_id = 987654321
+    engine = create_async_engine(os.environ["TEST_DB_URL"])
+
+    async def first_use():
+        async with AsyncSession(engine) as session, session.begin():
+            return (await get_config(session, guild_id)).guild_id
+
+    try:
+        results = await asyncio.gather(*[first_use() for _ in range(5)])
+        assert results == [guild_id] * 5
+    finally:
+        async with AsyncSession(engine) as session, session.begin():
+            guild = await session.get(Guild, guild_id)
+            if guild:
+                await session.delete(guild)
+        await engine.dispose()
