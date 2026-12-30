@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      BOT_TOKEN: test
+      DB_URL: postgresql+asyncpg://postgres:test@localhost:5432/postgres
+      TEST_DB_URL: postgresql+asyncpg://postgres:test@localhost:5432/postgres
+      REDIS_HOST: localhost
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run --with pyright pyright app
+      - run: uv run pybabel compile -d locales
+      - run: uv run alembic upgrade head
+      - run: uv run alembic check
+      - run: uv run pytest
