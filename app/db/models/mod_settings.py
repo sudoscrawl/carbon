@@ -19,6 +19,10 @@ class ModSettings(Base):
     reason_aliases: Mapped[list[dict]] = mapped_column(
         JSONB, nullable=False, default=list
     )
+    # {channel id: the @everyone send permission before the lock}
+    locked_channels: Mapped[dict[str, bool | None]] = mapped_column(
+        JSONB, nullable=False, default=dict, server_default="{}"
+    )
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), server_default=func.now(), nullable=False
     )

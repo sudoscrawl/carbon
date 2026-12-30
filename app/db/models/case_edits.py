@@ -18,7 +18,7 @@ class CaseEdit(Base):
     new_reason: Mapped[str | None] = mapped_column(String, nullable=True)
     edited_by: Mapped[int] = mapped_column(BigInteger, nullable=False)
     edited_at: Mapped[datetime] = mapped_column(
-        TIMESTAMP, nullable=False, server_default=func.now()
+        TIMESTAMP(timezone=True), nullable=False, server_default=func.now()
     )
 
     __table_args__ = (

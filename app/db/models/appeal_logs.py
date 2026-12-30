@@ -1,7 +1,16 @@
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import TIMESTAMP, BigInteger, Enum, ForeignKey, Index, Integer, func
+from sqlalchemy import (
+    TIMESTAMP,
+    BigInteger,
+    Enum,
+    ForeignKey,
+    Index,
+    Integer,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -18,7 +27,8 @@ class AppealLog(Base):
     )
     user_id: Mapped[int] = mapped_column(BigInteger, nullable=False)
     case_id: Mapped[int | None] = mapped_column(
-        Integer, ForeignKey("case_logs.case_id", ondelete="CASCADE")
+        Integer,
+        ForeignKey("case_logs.case_id", ondelete="CASCADE"),
     )
     status: Mapped[AppealStatus] = mapped_column(Enum(AppealStatus), nullable=False)
     responses: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
@@ -30,4 +40,7 @@ class AppealLog(Base):
         TIMESTAMP(timezone=True), nullable=False, server_default=func.now()
     )
 
-    __table_args__ = (Index("ix_appeal_logs_guild_id", "guild_id"),)
+    __table_args__ = (
+        Index("ix_appeal_logs_guild_id", "guild_id"),
+        UniqueConstraint("case_id", name="uq_appeal_logs_case_id"),
+    )
