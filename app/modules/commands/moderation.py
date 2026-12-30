@@ -6,6 +6,7 @@ from app.bot import Carbon
 from app.i18n.marker import _
 from app.services.commands.cases import CaseService
 from app.services.commands.moderation import ModCmdService
+from app.utils.helpers.reason_autocomplete import reason_autocomplete
 
 # Fits every place a reason is shown: embeds, the edit form and the audit log.
 Reason = app_commands.Range[str, 1, 500]
@@ -30,6 +31,7 @@ class Moderation(commands.Cog):
         target=app_commands.locale_str(_("The user you want to kick.")),
         reason=app_commands.locale_str(_("Your reason to kick them. (Optional)")),
     )
+    @app_commands.autocomplete(reason=reason_autocomplete)
     async def kick(
         self,
         interaction: discord.Interaction,
@@ -51,6 +53,7 @@ class Moderation(commands.Cog):
         target=app_commands.locale_str(_("The user you want to ban.")),
         reason=app_commands.locale_str(_("Your reason to ban them. (Optional)")),
     )
+    @app_commands.autocomplete(reason=reason_autocomplete)
     async def ban(
         self,
         interaction: discord.Interaction,
@@ -74,6 +77,7 @@ class Moderation(commands.Cog):
         ),
         reason=app_commands.locale_str(_("Your reason to unban them. (Optional)")),
     )
+    @app_commands.autocomplete(reason=reason_autocomplete)
     async def unban(
         self,
         interaction: discord.Interaction,
@@ -98,6 +102,7 @@ class Moderation(commands.Cog):
         ),
         reason=app_commands.locale_str(_("Your reason to timeout them. (Optional)")),
     )
+    @app_commands.autocomplete(reason=reason_autocomplete)
     async def timeout(
         self,
         interaction: discord.Interaction,
@@ -119,6 +124,7 @@ class Moderation(commands.Cog):
         target=app_commands.locale_str(_("The user you want to warn.")),
         reason=app_commands.locale_str(_("Your reason to warn them. (Optional)")),
     )
+    @app_commands.autocomplete(reason=reason_autocomplete)
     async def warn(
         self,
         interaction: discord.Interaction,

@@ -5,6 +5,8 @@ from discord.ext import commands
 from app.bot import Carbon
 from app.i18n.marker import _
 from app.services.commands.management import ManagementService
+from app.ui.views.setup_view import WelcomeView
+from app.utils.helpers.reason_autocomplete import reason_autocomplete
 
 
 class Management(commands.Cog):
@@ -15,6 +17,11 @@ class Management(commands.Cog):
     purge = app_commands.Group(
         name="purge",
         description=app_commands.locale_str(_("Delete messages in bulk.")),
+        guild_only=True,
+    )
+    reason = app_commands.Group(
+        name="reason",
+        description=app_commands.locale_str(_("Manage shortcuts for common reasons.")),
         guild_only=True,
     )
 
@@ -109,6 +116,49 @@ class Management(commands.Cog):
         channel = channel or interaction.channel
         await self.service._set_modlog_channel(interaction, channel)
 
+    @app_commands.command(
+        name="setup",
+        description=app_commands.locale_str(_("Set up logs, DMs and appeals.")),
+    )
+    @app_commands.guild_only()
+    @app_commands.checks.has_permissions(manage_guild=True)
+    async def setup_panel(self, interaction: discord.Interaction) -> None:
+        await self.service._setup(interaction)
+
+    @reason.command(
+        name="add", description=app_commands.locale_str(_("Add a reason shortcut."))
+    )
+    @app_commands.checks.has_permissions(manage_guild=True)
+    @app_commands.describe(
+        name=app_commands.locale_str(_("What you will type, such as spam.")),
+        text=app_commands.locale_str(_("The full reason it stands for.")),
+    )
+    async def _reason_add(
+        self,
+        interaction: discord.Interaction,
+        name: app_commands.Range[str, 1, 30],
+        text: app_commands.Range[str, 1, 500],
+    ) -> None:
+        await self.service._reason_add(interaction, name, text)
+
+    @reason.command(
+        name="remove",
+        description=app_commands.locale_str(_("Remove a reason shortcut.")),
+    )
+    @app_commands.checks.has_permissions(manage_guild=True)
+    @app_commands.autocomplete(name=reason_autocomplete)
+    @app_commands.describe(name=app_commands.locale_str(_("The shortcut to remove.")))
+    async def _reason_remove(self, interaction: discord.Interaction, name: str) -> None:
+        await self.service._reason_remove(interaction, name)
+
+    @reason.command(
+        name="list", description=app_commands.locale_str(_("See every shortcut."))
+    )
+    @app_commands.checks.has_permissions(manage_messages=True)
+    async def _reason_list(self, interaction: discord.Interaction) -> None:
+        await self.service._reason_list(interaction)
+
 
 async def setup(bot: Carbon):
+    bot.add_view(WelcomeView(bot))
     await bot.add_cog(Management(bot))

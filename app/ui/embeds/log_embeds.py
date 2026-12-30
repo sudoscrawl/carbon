@@ -60,6 +60,23 @@ class LogEmbed(EmbedFactory):
         )
         return embed
 
+    def channel_embed(
+        self,
+        action: ModLogAction,
+        channel: discord.TextChannel,
+        moderator: discord.abc.User,
+        reason: str,
+    ) -> Embed:
+        return self.base_log_embed(action).set_description_i18n(
+            _(
+                "**Channel:** %(channel)s\n> **Moderator:** %(mod_name)s ( %(mod_id)s )\n> **Reason:** %(reason)s"
+            ),
+            channel=channel.mention,
+            mod_name=moderator.mention,
+            mod_id=moderator.id,
+            reason=reason,
+        )
+
     def dm_notification_embed(
         self,
         action: ModLogAction,
