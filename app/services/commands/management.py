@@ -108,7 +108,7 @@ class ManagementService:
     async def _setup(self, interaction: discord.Interaction) -> None:
         assert interaction.guild is not None
         await interaction.response.defer(ephemeral=True)
-        view = SetupView(self.bot, interaction.guild.id)
+        view = SetupView(self.bot, interaction)
         await interaction.followup.send(
             embed=await view.load(), view=view, ephemeral=True
         )

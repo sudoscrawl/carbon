@@ -1,3 +1,4 @@
+import contextlib
 from typing import TYPE_CHECKING
 
 import discord
@@ -18,10 +19,12 @@ if TYPE_CHECKING:
 class SetupView(ui.View):
     """One panel with every setting. Each choice saves right away."""
 
-    def __init__(self, bot: "Carbon", guild_id: int) -> None:
+    def __init__(self, bot: "Carbon", interaction: Interaction) -> None:
         super().__init__(timeout=300)
         self.bot = bot
-        self.guild_id = guild_id
+        assert interaction.guild is not None
+        self.interaction = interaction
+        self.guild_id = interaction.guild.id
         self.log_channel_id: int | None = None
         self.appeal_channel_id: int | None = None
         self.dm_enabled = True
@@ -85,6 +88,13 @@ class SetupView(ui.View):
     async def interaction_check(self, interaction: Interaction) -> bool:
         ExecutionContext.set_context(interaction)
         return True
+
+    async def on_timeout(self) -> None:
+        for item in self.children:
+            if isinstance(item, (ui.Button, ui.ChannelSelect)):
+                item.disabled = True
+        with contextlib.suppress(discord.HTTPException):
+            await self.interaction.edit_original_response(view=self)
 
     async def refresh(self, interaction: Interaction) -> None:
         await interaction.response.edit_message(embed=await self.load(), view=self)
@@ -179,7 +189,7 @@ class WelcomeView(ui.View):
                 ephemeral=True,
             )
             return
-        view = SetupView(self.bot, interaction.guild.id)
+        view = SetupView(self.bot, interaction)
         await interaction.response.send_message(
             embed=await view.load(), view=view, ephemeral=True
         )
