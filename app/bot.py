@@ -9,6 +9,7 @@ from discord.ext import commands
 from app.config import settings
 from app.db.session import engine
 from app.i18n.manager import I18nManager
+from app.i18n.marker import _
 from app.i18n.translator import Translator
 from app.ui.embeds.error_embed import ErrorEmbed
 from app.ui.embeds.log_embeds import LogEmbed
@@ -102,7 +103,7 @@ class Carbon(commands.Bot):
         groups = ["app/modules/listeners", "app/modules/commands"]
 
         for group in groups:
-            for root, _, files in os.walk(group):
+            for root, _dirs, files in os.walk(group):
                 for file in files:
                     if file.endswith(".py") and file != "__init__.py":
                         path = os.path.relpath(os.path.join(root, file), group)
@@ -118,18 +119,26 @@ class Carbon(commands.Bot):
         self, interaction: discord.Interaction, error: app_commands.AppCommandError
     ) -> None:
         if isinstance(error, app_commands.MissingPermissions):
-            perms = ", ".join(
-                PERMISSION_LABELS.get(p, p.replace("_", " "))
-                for p in error.missing_permissions
+            embed = self.error_embeds.missing_perms_embed(
+                self._permission_names(error.missing_permissions)
             )
+        elif isinstance(error, app_commands.BotMissingPermissions):
+            embed = self.error_embeds.bot_missing_perms_embed(
+                self._permission_names(error.missing_permissions)
+            )
+        elif isinstance(error, app_commands.TransformerError):
+            embed = self.embed_factory.error_embed(_("User not found."))
+        else:
+            self.logger.error("Command failed", exc_info=error)
+            embed = self.embed_factory.error_embed(_("Something went wrong."))
 
-            embed = self.error_embeds.missing_perms_embed(perms)
+        if interaction.response.is_done():
+            await interaction.followup.send(embed=embed, ephemeral=True)
+        else:
             await interaction.response.send_message(embed=embed, ephemeral=True)
 
-        if isinstance(error, app_commands.BotMissingPermissions):
-            perms = ", ".join(
-                PERMISSION_LABELS.get(p, p.replace("_", " "))
-                for p in error.missing_permissions
-            )
-            embed = self.error_embeds.bot_missing_perms_embed(perms)
-            await interaction.response.send_message(embed=embed, ephemeral=True)
+    @staticmethod
+    def _permission_names(permissions: list[str]) -> str:
+        return ", ".join(
+            PERMISSION_LABELS.get(p, p.replace("_", " ")) for p in permissions
+        )
