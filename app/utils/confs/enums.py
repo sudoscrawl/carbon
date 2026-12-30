@@ -31,6 +31,8 @@ class ModLogAction(Enum):
     CASE_DELETE = (_("Case Deleted"), GRAY)
     PURGE = (_("Messages Purged"), GRAY)
     UNBAN = (_("Member Unbanned"), GREEN)
+    APPEAL_APPROVED = (_("Appeal Approved"), GREEN)
+    APPEAL_DECLINED = (_("Appeal Declined"), RED)
     LOCK = (_("Channel Locked"), YELLOW)
     UNLOCK = (_("Channel Unlocked"), GREEN)
 

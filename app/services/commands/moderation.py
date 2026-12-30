@@ -7,11 +7,13 @@ import pendulum
 
 from app.bot import Carbon
 from app.db.cache.guild_cache import GuildCache
+from app.db.services.appeal_service import AppealService
 from app.db.services.caselog_service import CaseLogService
 from app.db.services.modsettings_service import ModSettingsService
 from app.db.session import session_maker
 from app.i18n.marker import _
 from app.services.modlog import send_mod_log
+from app.ui.views.appeal_views import APPEALABLE, AppealButton
 from app.utils.confs.enums import ActionType, ModLogAction
 from app.utils.core.embed import Embed
 from app.utils.helpers.check_target import TargetChecker
@@ -64,6 +66,7 @@ class ModCmdService:
 
         case_id: int | None = None
         dm_enabled: bool | None = False
+        can_appeal = False
         try:
             async with session_maker() as session, session.begin():
                 reason = await ModSettingsService.expand_reason(
@@ -91,6 +94,8 @@ class ModCmdService:
                 dm_enabled = await GuildCache.get_if_dm_enabled(
                     self.bot, session, guild.id
                 )
+                if case_id and action_type in APPEALABLE:
+                    can_appeal = await AppealService.is_open(session, guild.id)
         except Exception as e:
             self.bot.logger.error(f"Reading the DM setting failed: {e}")
 
@@ -103,11 +108,15 @@ class ModCmdService:
         dm: discord.Message | None = None
         dm_failed = False
         if dm_enabled:
+            view = discord.utils.MISSING
+            if can_appeal and case_id:
+                view = discord.ui.View(timeout=None).add_item(AppealButton(case_id))
             try:
                 dm = await target.send(
                     embed=self.bot.log_embeds.dm_notification_embed(
                         log_action, guild, reason, duration_text
-                    )
+                    ),
+                    view=view,
                 )
             except discord.HTTPException:
                 dm_failed = True

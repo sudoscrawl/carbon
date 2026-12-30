@@ -5,6 +5,7 @@ import discord
 from discord import ButtonStyle, Interaction, ui
 
 from app.db.models.case_logs import CaseLog
+from app.db.services.appeal_service import AppealService
 from app.db.services.caselog_service import CaseLogService
 from app.db.session import session_maker
 from app.i18n.context import ExecutionContext
@@ -51,8 +52,15 @@ class CaseView(ui.View):
                 session, self.case.guild_id, self.case.target_id
             )
             edits = await CaseLogService.get_edits(session, self.case.case_id)
+            appeal = await AppealService.get_for_case(session, self.case.case_id)
         return self.bot.case_embeds.case_embed(
-            self.case, self.target, counts, edits, self.index + 1, len(self.cases)
+            self.case,
+            self.target,
+            counts,
+            edits,
+            appeal.status if appeal else None,
+            self.index + 1,
+            len(self.cases),
         )
 
     async def refresh(self, interaction: Interaction) -> None:
@@ -142,7 +150,7 @@ class EditReasonModal(ui.Modal, title=_("Edit reason")):
         self.reason = ui.TextInput(
             label=_("New reason"),
             style=discord.TextStyle.paragraph,
-            default=view.case.reason,
+            default=(view.case.reason or "")[:500],
             max_length=500,
         )
         self.add_item(self.reason)

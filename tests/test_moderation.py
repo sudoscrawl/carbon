@@ -61,12 +61,14 @@ def db():
         patch(f"{MODULE}.CaseLogService", AsyncMock()) as cases,
         patch(f"{MODULE}.GuildCache", AsyncMock()) as cache,
         patch(f"{MODULE}.ModSettingsService", AsyncMock()) as settings,
+        patch(f"{MODULE}.AppealService", AsyncMock()) as appeals,
         patch(f"{MODULE}.send_mod_log", AsyncMock()) as log,
     ):
         session = maker.return_value
         session.__aenter__.return_value.begin = MagicMock()
         cases.create_new_case.return_value = 41
         cache.get_if_dm_enabled.return_value = True
+        appeals.is_open.return_value = True
         settings.expand_reason.side_effect = lambda _s, _g, reason: reason
         yield Mock(cases=cases, cache=cache, log=log)
 
@@ -97,6 +99,8 @@ async def test_dm_is_sent_before_the_ban(service, interaction, target, db, calls
     await service._ban(interaction, target, "spam")
 
     assert calls == ["dm", "ban"]
+    button = target.send.await_args.kwargs["view"].children[0]
+    assert button.item.custom_id == "carbon:appeal:41"
     assert "was banned" in reply(interaction).description
     db.log.assert_awaited_once()
 

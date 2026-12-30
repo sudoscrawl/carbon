@@ -5,6 +5,7 @@ from discord.ext import commands
 from app.bot import Carbon
 from app.i18n.marker import _
 from app.services.commands.management import ManagementService
+from app.ui.views.appeal_views import AppealButton, ReviewButton
 from app.ui.views.setup_view import WelcomeView
 from app.utils.helpers.reason_autocomplete import reason_autocomplete
 
@@ -125,6 +126,15 @@ class Management(commands.Cog):
     async def setup_panel(self, interaction: discord.Interaction) -> None:
         await self.service._setup(interaction)
 
+    @app_commands.command(
+        name="appeal-questions",
+        description=app_commands.locale_str(_("Choose what the appeal form asks.")),
+    )
+    @app_commands.guild_only()
+    @app_commands.checks.has_permissions(manage_guild=True)
+    async def appeal_questions(self, interaction: discord.Interaction) -> None:
+        await self.service._appeal_questions(interaction)
+
     @reason.command(
         name="add", description=app_commands.locale_str(_("Add a reason shortcut."))
     )
@@ -206,5 +216,7 @@ class Management(commands.Cog):
 
 
 async def setup(bot: Carbon):
+    # Buttons that must keep working after a restart.
     bot.add_view(WelcomeView(bot))
+    bot.add_dynamic_items(AppealButton, ReviewButton)
     await bot.add_cog(Management(bot))

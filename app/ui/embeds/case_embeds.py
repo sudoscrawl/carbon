@@ -5,8 +5,8 @@ from discord.utils import format_dt
 from app.db.models.case_edits import CaseEdit
 from app.db.models.case_logs import CaseLog
 from app.i18n.marker import _
-from app.utils.confs.enums import ActionType, ModLogAction
-from app.utils.consts.branding import GRAY
+from app.utils.confs.enums import ActionType, AppealStatus, ModLogAction
+from app.utils.consts.branding import GRAY, GREEN, RED
 from app.utils.core.embed import Embed
 from app.utils.helpers.embed_factory import EmbedFactory
 
@@ -22,6 +22,16 @@ COUNT_LABELS = {
     ActionType.TIMEOUT: _("Timeouts: %(count)s"),
     ActionType.KICK: _("Kicks: %(count)s"),
     ActionType.BAN: _("Bans: %(count)s"),
+}
+APPEAL_LABELS = {
+    AppealStatus.PENDING: _("Waiting for review"),
+    AppealStatus.APPROVED: _("Approved"),
+    AppealStatus.DECLINED: _("Declined"),
+}
+APPROVED_MESSAGES = {
+    ActionType.BAN: _("Your appeal was approved and you were unbanned."),
+    ActionType.TIMEOUT: _("Your appeal was approved and your timeout has ended."),
+    ActionType.WARN: _("Your appeal against your warning was approved."),
 }
 SHOWN_EDITS = 5
 
@@ -41,6 +51,7 @@ class CaseEmbed(EmbedFactory):
         target: discord.abc.User,
         counts: dict[ActionType, int],
         edits: list[CaseEdit],
+        appeal: AppealStatus | None,
         page: int,
         pages: int,
     ) -> Embed:
@@ -70,10 +81,12 @@ class CaseEmbed(EmbedFactory):
                 _("%(duration)s"),
                 duration=pendulum.duration(seconds=case.duration).in_words(),
             )
+        if appeal:
+            embed.add_field_i18n(_("Appeal"), APPEAL_LABELS[appeal])
         if edits:
             lines = [
                 f"{format_dt(edit.edited_at, 'R')} <@{edit.edited_by}>: "
-                f"{discord.utils.escape_markdown((edit.old_reason or '-')[:80])}"
+                f"{discord.utils.escape_markdown(edit.old_reason or '-')[:120]}"
                 for edit in edits[:SHOWN_EDITS]
             ]
             embed.add_field_i18n(
@@ -98,3 +111,77 @@ class CaseEmbed(EmbedFactory):
             mod=moderator.mention,
         )
         return embed.set_title_i18n(ModLogAction.CASE_DELETE.title)
+
+    def appeal_embed(
+        self,
+        case: CaseLog,
+        user: discord.abc.User,
+        counts: dict[ActionType, int],
+        answers: dict[str, str],
+    ) -> Embed:
+        embed = self._build()
+        embed.set_title_i18n(_("New Appeal"))
+        embed.set_thumbnail(url=user.display_avatar.url)
+        embed.set_description_i18n(
+            _(
+                "**User:** %(name)s ( <@%(user_id)s> )\n> **Record before this:** %(record)s"
+            ),
+            name=discord.utils.escape_markdown(user.name),
+            user_id=user.id,
+            record=self.record_summary(counts),
+        )
+        embed.add_field_i18n(_("Action"), ACTIONS[case.action_type].title)
+        embed.add_field_i18n(
+            _("Moderator"), _("<@%(mod_id)s>"), mod_id=case.moderator_id
+        )
+        embed.add_field_i18n(
+            _("Issued"), _("%(date)s"), date=format_dt(case.created_at, "R")
+        )
+        embed.add_field_i18n(
+            _("Reason"), _("%(reason)s"), reason=case.reason or "-", inline=False
+        )
+        for question, answer in answers.items():
+            embed.add_field(name=question, value=answer, inline=False)
+        embed.set_footer_i18n(_("Case #%(case_id)s"), case_id=case.case_id)
+        return embed
+
+    def settled_embed(
+        self,
+        card: discord.Embed,
+        approved: bool,
+        reviewer: discord.abc.User,
+        note: str,
+    ) -> discord.Embed:
+        action = (
+            ModLogAction.APPEAL_APPROVED if approved else ModLogAction.APPEAL_DECLINED
+        )
+        embed = card.copy()
+        embed.color = discord.Color(action.color)
+        embed.title = self.i18n.gettext(action.title)
+        value = reviewer.mention + (f"\n{note}" if note else "")
+        embed.add_field(
+            name=self.i18n.gettext(_("Reviewed by")), value=value, inline=False
+        )
+        return embed
+
+    def appeal_result_embed(
+        self,
+        action_type: ActionType,
+        guild: discord.Guild,
+        approved: bool,
+        note: str,
+    ) -> Embed:
+        if approved:
+            embed = self._build(APPROVED_MESSAGES[action_type], color=GREEN)
+            embed.set_title_i18n(ModLogAction.APPEAL_APPROVED.title)
+        else:
+            embed = self._build(_("Your appeal was declined."), color=RED)
+            embed.set_title_i18n(ModLogAction.APPEAL_DECLINED.title)
+        if note:
+            embed.add_field(name=self.i18n.gettext(_("Note")), value=note)
+        embed.set_footer_i18n(
+            _("Sent from %(guild_name)s"),
+            guild_name=guild.name,
+            icon_url=guild.icon.url if guild.icon else None,
+        )
+        return embed

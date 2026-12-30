@@ -6,10 +6,12 @@ import discord
 import app.utils.checks.purge_checks as purge_checks
 from app.bot import Carbon
 from app.db.cache.guild_cache import GuildCache
+from app.db.services.appeal_service import AppealService
 from app.db.services.modsettings_service import ModSettingsService
 from app.db.session import session_maker
 from app.i18n.marker import _
 from app.services.modlog import send_mod_log
+from app.ui.views.appeal_views import DEFAULT_QUESTIONS, QuestionsModal
 from app.ui.views.setup_view import SetupView
 from app.utils.confs.enums import ModLogAction
 
@@ -106,6 +108,15 @@ class ManagementService:
         view = SetupView(self.bot, interaction.guild.id)
         await interaction.followup.send(
             embed=await view.load(), view=view, ephemeral=True
+        )
+
+    async def _appeal_questions(self, interaction: discord.Interaction) -> None:
+        assert interaction.guild is not None
+        async with session_maker() as session, session.begin():
+            config = await AppealService.get_config(session, interaction.guild.id)
+            questions = [q["label"] for q in config.questions] or DEFAULT_QUESTIONS
+        await interaction.response.send_modal(
+            QuestionsModal(interaction.guild.id, questions)
         )
 
     # REASON SHORTCUTS
