@@ -15,7 +15,7 @@ COPY . .
 RUN .venv/bin/pybabel compile -d locales
 
 # -- Final Stage --
-FROM python:3.14-alpine AS final
+FROM python:3.15-alpine AS final
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
