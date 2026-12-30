@@ -6,7 +6,7 @@ run:
 
 extract-translations:
 	pybabel extract -F babel.cfg -o locales/messages.pot .
-	pybabel update -i locales/messages.pot -d locales/
+	pybabel update --no-fuzzy-matching -i locales/messages.pot -d locales/
 	python scripts/fill_msgstr.py
 
 compile-translations:

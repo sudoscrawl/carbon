@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-23 00:12+0530\n"
+"POT-Creation-Date: 2026-12-30 06:06+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,17 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+#: app/bot.py:132 app/services/commands/moderation.py:264
+msgid "User not found."
+msgstr ""
+
+#: app/bot.py:135 app/services/commands/management.py:287
+#: app/services/commands/moderation.py:89
+#: app/services/commands/moderation.py:134
+#: app/services/commands/moderation.py:273 app/ui/views/appeal_views.py:326
+msgid "Something went wrong."
+msgstr ""
 
 #: app/modules/commands/general.py:18
 msgid "Check the bot latency."
@@ -33,46 +44,106 @@ msgstr ""
 msgid "Get a list of all my commands."
 msgstr ""
 
-#: app/modules/commands/management.py:16
+#: app/modules/commands/management.py:20
 msgid "Delete messages in bulk."
 msgstr ""
 
-#: app/modules/commands/management.py:20
+#: app/modules/commands/management.py:25
+msgid "Manage shortcuts for common reasons."
+msgstr ""
+
+#: app/modules/commands/management.py:30
 msgid "Delete any message type."
 msgstr ""
 
-#: app/modules/commands/management.py:25 app/modules/commands/management.py:37
-#: app/modules/commands/management.py:49 app/modules/commands/management.py:61
-#: app/modules/commands/management.py:73 app/modules/commands/management.py:87
+#: app/modules/commands/management.py:35 app/modules/commands/management.py:47
+#: app/modules/commands/management.py:59 app/modules/commands/management.py:71
+#: app/modules/commands/management.py:83 app/modules/commands/management.py:97
 msgid "The max number of messages to get deleted."
 msgstr ""
 
-#: app/modules/commands/management.py:32
+#: app/modules/commands/management.py:42
 msgid "Delete messages sent by bots."
 msgstr ""
 
-#: app/modules/commands/management.py:44
+#: app/modules/commands/management.py:54
 msgid "Delete messages sent by humans."
 msgstr ""
 
-#: app/modules/commands/management.py:56
+#: app/modules/commands/management.py:66
 msgid "Delete messages that contain embeds."
 msgstr ""
 
-#: app/modules/commands/management.py:68
+#: app/modules/commands/management.py:78
 msgid "Delete messages that contain images."
 msgstr ""
 
-#: app/modules/commands/management.py:81
+#: app/modules/commands/management.py:91
 msgid "Delete messages that contain invite links."
 msgstr ""
 
-#: app/modules/commands/management.py:95
+#: app/modules/commands/management.py:105
 msgid "Set a channel to receive moderation logs."
 msgstr ""
 
-#: app/modules/commands/management.py:100
+#: app/modules/commands/management.py:111
 msgid "The channel to receive logs."
+msgstr ""
+
+#: app/modules/commands/management.py:122
+msgid "Set up logs, DMs and appeals."
+msgstr ""
+
+#: app/modules/commands/management.py:131
+msgid "Choose what the appeal form asks."
+msgstr ""
+
+#: app/modules/commands/management.py:139
+msgid "Add a reason shortcut."
+msgstr ""
+
+#: app/modules/commands/management.py:143
+msgid "What you will type, such as spam."
+msgstr ""
+
+#: app/modules/commands/management.py:144
+msgid "The full reason it stands for."
+msgstr ""
+
+#: app/modules/commands/management.py:156
+msgid "Remove a reason shortcut."
+msgstr ""
+
+#: app/modules/commands/management.py:160
+msgid "The shortcut to remove."
+msgstr ""
+
+#: app/modules/commands/management.py:165
+msgid "See every shortcut."
+msgstr ""
+
+#: app/modules/commands/management.py:174
+msgid "Stop members from sending messages in a channel."
+msgstr ""
+
+#: app/modules/commands/management.py:182
+msgid "The channel to lock. (Defaults to this one)"
+msgstr ""
+
+#: app/modules/commands/management.py:184
+msgid "Your reason to lock it. (Optional)"
+msgstr ""
+
+#: app/modules/commands/management.py:197
+msgid "Let members send messages in a channel again."
+msgstr ""
+
+#: app/modules/commands/management.py:205
+msgid "The channel to unlock. (Defaults to this one)"
+msgstr ""
+
+#: app/modules/commands/management.py:207
+msgid "Your reason to unlock it. (Optional)"
 msgstr ""
 
 #: app/modules/commands/misc.py:18 app/modules/commands/misc.py:22
@@ -104,172 +175,255 @@ msgstr ""
 msgid "User to inspect. (Defaults to yourself)"
 msgstr ""
 
-#: app/modules/commands/moderation.py:19
+#: app/modules/commands/moderation.py:25
 msgid "Kick someone from this server."
 msgstr ""
 
-#: app/modules/commands/moderation.py:25
+#: app/modules/commands/moderation.py:31
 msgid "The user you want to kick."
 msgstr ""
 
-#: app/modules/commands/moderation.py:26
+#: app/modules/commands/moderation.py:32
 msgid "Your reason to kick them. (Optional)"
 msgstr ""
 
-#: app/modules/commands/moderation.py:40
+#: app/modules/commands/moderation.py:47
 msgid "Ban someone from this server."
 msgstr ""
 
-#: app/modules/commands/moderation.py:46
+#: app/modules/commands/moderation.py:53
 msgid "The user you want to ban."
 msgstr ""
 
-#: app/modules/commands/moderation.py:47
+#: app/modules/commands/moderation.py:54
 msgid "Your reason to ban them. (Optional)"
 msgstr ""
 
-#: app/modules/commands/moderation.py:61
+#: app/modules/commands/moderation.py:69
 msgid "Unban someone from this server."
 msgstr ""
 
-#: app/modules/commands/moderation.py:68
+#: app/modules/commands/moderation.py:76
 msgid "Discord ID of the person you want to unban."
 msgstr ""
 
-#: app/modules/commands/moderation.py:70
+#: app/modules/commands/moderation.py:78
 msgid "Your reason to unban them. (Optional)"
 msgstr ""
 
-#: app/modules/commands/moderation.py:84
+#: app/modules/commands/moderation.py:93
 msgid "Timeout someone in this server."
 msgstr ""
 
-#: app/modules/commands/moderation.py:90
+#: app/modules/commands/moderation.py:99
 msgid "The user you want to timeout."
 msgstr ""
 
-#: app/modules/commands/moderation.py:92
+#: app/modules/commands/moderation.py:101
 msgid "The duration for which you want to timeout them."
 msgstr ""
 
-#: app/modules/commands/moderation.py:94
+#: app/modules/commands/moderation.py:103
 msgid "Your reason to timeout them. (Optional)"
 msgstr ""
 
-#: app/modules/commands/moderation.py:109
+#: app/modules/commands/moderation.py:119
 msgid "Warn a member of this server."
 msgstr ""
 
-#: app/modules/commands/moderation.py:114
+#: app/modules/commands/moderation.py:124
 msgid "The user you want to warn."
 msgstr ""
 
-#: app/modules/commands/moderation.py:115
+#: app/modules/commands/moderation.py:125
 msgid "Your reason to warn them. (Optional)"
 msgstr ""
 
-#: app/services/commands/general.py:21
+#: app/modules/commands/moderation.py:140
+msgid "See everything on someone's record."
+msgstr ""
+
+#: app/modules/commands/moderation.py:146
+msgid "The user to look up. Works for people who left, by their ID."
+msgstr ""
+
+#: app/modules/commands/moderation.py:156
+msgid "Look up one case by its number."
+msgstr ""
+
+#: app/modules/commands/moderation.py:160
+msgid "The case number."
+msgstr ""
+
+#: app/services/commands/cases.py:39
+#, python-format
+msgid "**%(user)s** has a clean record."
+msgstr ""
+
+#: app/services/commands/cases.py:52
+#, python-format
+msgid "There is no case #%(case_id)s in this server."
+msgstr ""
+
+#: app/services/commands/general.py:22
 msgid "Latency"
 msgstr ""
 
-#: app/services/commands/general.py:21
+#: app/services/commands/general.py:22
 #, python-format
 msgid "%(latency)s ms"
 msgstr ""
 
-#: app/services/commands/general.py:28
+#: app/services/commands/general.py:29
 msgid "Click the button below to invite the bot to your server."
 msgstr ""
 
-#: app/services/commands/general.py:30
+#: app/services/commands/general.py:31
 msgid "Thank you for taking interest in Carbon"
 msgstr ""
 
-#: app/services/commands/general.py:41
+#: app/services/commands/general.py:43
 #, python-format
 msgid "%(emoji)s About Carbon"
 msgstr ""
 
-#: app/services/commands/general.py:43
+#: app/services/commands/general.py:45
+msgid "Version"
+msgstr ""
+
+#: app/services/commands/general.py:46
 msgid "Servers"
 msgstr ""
 
-#: app/services/commands/general.py:44
+#: app/services/commands/general.py:47
 msgid "Users"
 msgstr ""
 
-#: app/services/commands/general.py:45
+#: app/services/commands/general.py:48
 msgid "Last Restart"
 msgstr ""
 
-#: app/services/commands/general.py:69
+#: app/services/commands/general.py:72
 msgid "Command not found."
 msgstr ""
 
-#: app/services/commands/general.py:74
+#: app/services/commands/general.py:77
 msgid "Command Information"
 msgstr ""
 
-#: app/services/commands/general.py:87
+#: app/services/commands/general.py:90
 msgid "Description"
 msgstr ""
 
-#: app/services/commands/general.py:88
+#: app/services/commands/general.py:91
 #, python-format
 msgid "> %(description)s"
 msgstr ""
 
-#: app/services/commands/general.py:89
+#: app/services/commands/general.py:92
 msgid "No description."
 msgstr ""
 
-#: app/services/commands/general.py:98
+#: app/services/commands/general.py:101
 msgid "Aliases"
 msgstr ""
 
-#: app/services/commands/general.py:98
+#: app/services/commands/general.py:101
 #, python-format
 msgid "> %(aliases)s"
 msgstr ""
 
-#: app/services/commands/general.py:121
+#: app/services/commands/general.py:124
 msgid "Usage"
 msgstr ""
 
-#: app/services/commands/general.py:128 app/ui/views/help_view.py:101
+#: app/services/commands/general.py:131 app/ui/views/help_view.py:101
 msgid "Use `/help <command>` to show information about a command."
 msgstr ""
 
-#: app/services/commands/general.py:131 app/ui/views/help_view.py:104
+#: app/services/commands/general.py:134 app/ui/views/help_view.py:104
 msgid "📚 Help Menu"
 msgstr ""
 
-#: app/services/commands/general.py:132 app/ui/views/help_view.py:105
+#: app/services/commands/general.py:135 app/ui/views/help_view.py:105
 msgid "Pick a category to browse available commands"
 msgstr ""
 
-#: app/services/commands/management.py:20
-#: app/services/commands/management.py:36
-#: app/services/commands/management.py:61
-#: app/services/commands/management.py:86
-#: app/services/commands/management.py:111
-#: app/services/commands/management.py:137
+#: app/services/commands/management.py:38
 msgid "The message count must be between 1 and 100."
 msgstr ""
 
-#: app/services/commands/management.py:27
-#: app/services/commands/management.py:52
-#: app/services/commands/management.py:77
-#: app/services/commands/management.py:102
-#: app/services/commands/management.py:126
-#: app/services/commands/management.py:152
+#: app/services/commands/management.py:56
 #, python-format
 msgid "Deleted %(count)s messages."
 msgstr ""
 
-#: app/services/commands/management.py:167
+#: app/services/commands/management.py:100
 #, python-format
-msgid "Succesfully set %(channel_mention)s to receive moderation logs."
+msgid "Successfully set %(channel_mention)s to receive moderation logs."
+msgstr ""
+
+#: app/services/commands/management.py:139
+msgid "The name can't be empty."
+msgstr ""
+
+#: app/services/commands/management.py:142
+#, python-format
+msgid "A server can have up to %(count)s shortcuts."
+msgstr ""
+
+#: app/services/commands/management.py:146
+#, python-format
+msgid "Use `%(name)s` as a reason for: %(reason)s"
+msgstr ""
+
+#: app/services/commands/management.py:166
+#, python-format
+msgid "Removed the shortcut `%(name)s`."
+msgstr ""
+
+#: app/services/commands/management.py:170
+#, python-format
+msgid "There is no shortcut called `%(name)s`."
+msgstr ""
+
+#: app/services/commands/management.py:184
+msgid "Reason Shortcuts"
+msgstr ""
+
+#: app/services/commands/management.py:193
+msgid "None yet. Add one with `/reason add`, then type its name."
+msgstr ""
+
+#: app/services/commands/management.py:237
+msgid "Only text channels can be locked."
+msgstr ""
+
+#: app/services/commands/management.py:241
+msgid "You can't manage that channel."
+msgstr ""
+
+#: app/services/commands/management.py:248
+msgid "This channel is already locked."
+msgstr ""
+
+#: app/services/commands/management.py:250
+msgid "This channel is not locked."
+msgstr ""
+
+#: app/services/commands/management.py:285
+#: app/services/commands/moderation.py:132
+msgid "I don't have permission to do that."
+msgstr ""
+
+#: app/services/commands/management.py:295
+#, python-format
+msgid "Locked %(channel)s."
+msgstr ""
+
+#: app/services/commands/management.py:295
+#, python-format
+msgid "Unlocked %(channel)s."
 msgstr ""
 
 #: app/services/commands/misc.py:20
@@ -331,44 +485,233 @@ msgstr ""
 msgid "Key Permissions"
 msgstr ""
 
-#: app/services/commands/moderation.py:183
-#: app/services/commands/moderation.py:210
-#: app/services/commands/moderation.py:246
-#: app/services/commands/moderation.py:293
-msgid "Something went wrong."
+#: app/services/commands/moderation.py:142
+#: app/services/commands/moderation.py:290 app/ui/embeds/case_embeds.py:145
+#: app/ui/embeds/log_embeds.py:42
+#, python-format
+msgid "Case #%(case_id)s"
 msgstr ""
 
-#: app/services/commands/moderation.py:189
+#: app/services/commands/moderation.py:144
+#: app/services/commands/moderation.py:146
+#: app/services/commands/moderation.py:293
+msgid "Notice"
+msgstr ""
+
+#: app/services/commands/moderation.py:144
+#: app/services/commands/moderation.py:293
+msgid "The case could not be saved."
+msgstr ""
+
+#: app/services/commands/moderation.py:146 app/ui/views/appeal_views.py:349
+msgid "The user did not receive a DM."
+msgstr ""
+
+#: app/services/commands/moderation.py:181
 #, python-format
 msgid "**%(user_mention)s** was kicked."
 msgstr ""
 
-#: app/services/commands/moderation.py:216
+#: app/services/commands/moderation.py:195
 #, python-format
 msgid "**%(user_mention)s** was banned."
 msgstr ""
 
-#: app/services/commands/moderation.py:236
-msgid "User not found."
+#: app/services/commands/moderation.py:216
+msgid "A timeout can't be longer than 28 days."
 msgstr ""
 
-#: app/services/commands/moderation.py:241
-msgid "I don't have permission to unban this user."
-msgstr ""
-
-#: app/services/commands/moderation.py:252
-#, python-format
-msgid "**%(user_name)s** was unbanned."
-msgstr ""
-
-#: app/services/commands/moderation.py:300
+#: app/services/commands/moderation.py:226
 #, python-format
 msgid "**%(user_mention)s** was timed out for %(duration)s."
 msgstr ""
 
-#: app/services/commands/moderation.py:328
+#: app/services/commands/moderation.py:241
 #, python-format
 msgid "**%(user_mention)s** was warned."
+msgstr ""
+
+#: app/services/commands/moderation.py:268
+msgid "I don't have permission to unban this user."
+msgstr ""
+
+#: app/services/commands/moderation.py:277
+#, python-format
+msgid "**%(user_name)s** was unbanned."
+msgstr ""
+
+#: app/services/listeners/guild_events.py:34
+msgid "Pick a channel for mod logs and appeals, and you're ready."
+msgstr ""
+
+#: app/services/listeners/guild_events.py:37
+msgid "👋 Welcome to Carbon!"
+msgstr ""
+
+#: app/services/listeners/guild_events.py:38
+msgid "Use /help to see every command."
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:21
+#, python-format
+msgid "Warnings: %(count)s"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:22
+#, python-format
+msgid "Timeouts: %(count)s"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:23
+#, python-format
+msgid "Kicks: %(count)s"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:24
+#, python-format
+msgid "Bans: %(count)s"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:27
+msgid "Waiting for review"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:28
+msgid "Approved"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:29
+msgid "Declined"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:32
+msgid "Your appeal was approved and you were unbanned."
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:33
+msgid "Your appeal was approved and your timeout has ended."
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:34
+msgid "Your appeal against your warning was approved."
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:46
+msgid "Nothing on record."
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:60
+#, python-format
+msgid "Record of %(user)s"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:64
+msgid "Case"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:64
+#, python-format
+msgid "#%(case_id)s"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:65 app/ui/embeds/case_embeds.py:133
+msgid "Action"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:67 app/ui/embeds/case_embeds.py:135
+msgid "Moderator"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:67 app/ui/embeds/case_embeds.py:135
+#, python-format
+msgid "<@%(mod_id)s>"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:70 app/ui/embeds/case_embeds.py:141
+#: app/ui/embeds/log_embeds.py:90
+msgid "Reason"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:71 app/ui/embeds/case_embeds.py:141
+#: app/ui/embeds/log_embeds.py:90
+#, python-format
+msgid "%(reason)s"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:76 app/ui/embeds/case_embeds.py:138
+msgid "Issued"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:76 app/ui/embeds/case_embeds.py:138
+#, python-format
+msgid "%(date)s"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:80 app/ui/embeds/log_embeds.py:40
+#: app/ui/embeds/log_embeds.py:92
+msgid "Duration"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:81 app/ui/embeds/log_embeds.py:40
+#: app/ui/embeds/log_embeds.py:92
+#, python-format
+msgid "%(duration)s"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:85 app/ui/views/appeal_views.py:101
+#: app/ui/views/appeal_views.py:129
+msgid "Appeal"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:93
+msgid "Earlier reasons"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:94
+#, python-format
+msgid "%(edits)s"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:98
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:104
+#, python-format
+msgid ""
+"**Case:** #%(case_id)s (%(action)s)\n"
+"> **User:** <@%(target_id)s> ( %(target_id)s )\n"
+"> **Reason:** %(reason)s\n"
+"> **Deleted by:** %(mod)s"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:123
+msgid "New Appeal"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:127
+#, python-format
+msgid ""
+"**User:** %(name)s ( <@%(user_id)s> )\n"
+"> **Record before this:** %(record)s"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:163
+msgid "Reviewed by"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:178
+msgid "Your appeal was declined."
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:181
+msgid "Note"
+msgstr ""
+
+#: app/ui/embeds/case_embeds.py:183 app/ui/embeds/log_embeds.py:94
+#, python-format
+msgid "Sent from %(guild_name)s"
 msgstr ""
 
 #: app/ui/embeds/error_embed.py:13
@@ -383,43 +726,135 @@ msgstr ""
 msgid "I don't have the required permissions to run this command."
 msgstr ""
 
-#: app/ui/embeds/log_embeds.py:29
+#: app/ui/embeds/log_embeds.py:30
 #, python-format
 msgid ""
 "**User:** %(target_name)s ( %(target_id)s )\n"
 "> **Moderator:** %(mod_name)s ( %(mod_id)s )\n"
-"> **Reason:** %(reason)s\n"
-"> **Duration:** %(duration)s"
+"> **Reason:** %(reason)s"
 msgstr ""
 
-#: app/ui/embeds/log_embeds.py:45
+#: app/ui/embeds/log_embeds.py:54
 #, python-format
 msgid ""
 "**Message Count:** %(message_count)s\n"
+"> **Channel:** %(channel)s\n"
 "> **Moderator:** %(mod_name)s ( %(mod_id)s )"
 msgstr ""
 
-#: app/ui/embeds/log_embeds.py:63
-msgid "Reason"
-msgstr ""
-
-#: app/ui/embeds/log_embeds.py:63
+#: app/ui/embeds/log_embeds.py:72
 #, python-format
-msgid "%(reason)s"
+msgid ""
+"**Channel:** %(channel)s\n"
+"> **Moderator:** %(mod_name)s ( %(mod_id)s )\n"
+"> **Reason:** %(reason)s"
 msgstr ""
 
-#: app/ui/embeds/log_embeds.py:64
-msgid "Duration"
+#: app/ui/views/appeal_views.py:25
+msgid "Why should we reverse this?"
 msgstr ""
 
-#: app/ui/embeds/log_embeds.py:64
+#: app/ui/views/appeal_views.py:46 app/ui/views/appeal_views.py:170
+#: app/ui/views/appeal_views.py:285 app/ui/views/appeal_views.py:329
+#: app/ui/views/case_view.py:172
+msgid "This case no longer exists."
+msgstr ""
+
+#: app/ui/views/appeal_views.py:48
+msgid "This server isn't taking appeals right now."
+msgstr ""
+
+#: app/ui/views/appeal_views.py:50 app/ui/views/appeal_views.py:173
+msgid "You have already appealed this case."
+msgstr ""
+
+#: app/ui/views/appeal_views.py:52
+msgid "A newer case replaced this one."
+msgstr ""
+
+#: app/ui/views/appeal_views.py:201
+msgid "Your appeal could not be sent. Please try again later."
+msgstr ""
+
+#: app/ui/views/appeal_views.py:207
+msgid "Your appeal was sent. You'll get a message once it's reviewed."
+msgstr ""
+
+#: app/ui/views/appeal_views.py:228
+msgid "Approve"
+msgstr ""
+
+#: app/ui/views/appeal_views.py:228
+msgid "Decline"
+msgstr ""
+
+#: app/ui/views/appeal_views.py:257
+msgid "Decline appeal"
+msgstr ""
+
+#: app/ui/views/appeal_views.py:262
+msgid "Note for the user (optional)"
+msgstr ""
+
+#: app/ui/views/appeal_views.py:288 app/ui/views/appeal_views.py:318
+msgid "This appeal was already reviewed."
+msgstr ""
+
+#: app/ui/views/appeal_views.py:314
+msgid "A newer case replaced this one, so it can't be approved."
+msgstr ""
+
+#: app/ui/views/appeal_views.py:322
+msgid "I don't have permission to undo this."
+msgstr ""
+
+#: app/ui/views/appeal_views.py:365
+msgid "Appeal questions"
+msgstr ""
+
+#: app/ui/views/appeal_views.py:371
+msgid "Question"
+msgstr ""
+
+#: app/ui/views/appeal_views.py:393
+msgid "Saved the appeal questions."
+msgstr ""
+
+#: app/ui/views/appeal_views.py:395
+msgid "Appeals will use the default question."
+msgstr ""
+
+#: app/ui/views/case_view.py:47
+msgid "Confirm delete"
+msgstr ""
+
+#: app/ui/views/case_view.py:47 app/ui/views/case_view.py:109
+msgid "Delete"
+msgstr ""
+
+#: app/ui/views/case_view.py:92
+msgid "Previous"
+msgstr ""
+
+#: app/ui/views/case_view.py:98
+msgid "Next"
+msgstr ""
+
+#: app/ui/views/case_view.py:104
+msgid "Edit"
+msgstr ""
+
+#: app/ui/views/case_view.py:132
 #, python-format
-msgid "%(duration)s"
+msgid "Case #%(case_id)s was deleted."
 msgstr ""
 
-#: app/ui/embeds/log_embeds.py:65
-#, python-format
-msgid "Sent from %(guild_name)s"
+#: app/ui/views/case_view.py:144
+msgid "Edit reason"
+msgstr ""
+
+#: app/ui/views/case_view.py:151
+msgid "New reason"
 msgstr ""
 
 #: app/ui/views/help_view.py:21
@@ -478,48 +913,148 @@ msgid ""
 "No commands available in this category."
 msgstr ""
 
-#: app/utils/confs/enums.py:26
+#: app/ui/views/setup_view.py:43 app/ui/views/setup_view.py:145
+msgid "Turn DMs off"
+msgstr ""
+
+#: app/ui/views/setup_view.py:43
+msgid "Turn DMs on"
+msgstr ""
+
+#: app/ui/views/setup_view.py:46 app/ui/views/setup_view.py:153
+msgid "Turn appeals off"
+msgstr ""
+
+#: app/ui/views/setup_view.py:46
+msgid "Turn appeals on"
+msgstr ""
+
+#: app/ui/views/setup_view.py:62
+msgid "Not set"
+msgstr ""
+
+#: app/ui/views/setup_view.py:65
+msgid "On"
+msgstr ""
+
+#: app/ui/views/setup_view.py:65
+msgid "Off"
+msgstr ""
+
+#: app/ui/views/setup_view.py:68
+msgid "Pick your channels below. Every change is saved right away."
+msgstr ""
+
+#: app/ui/views/setup_view.py:70
+msgid "Carbon Setup"
+msgstr ""
+
+#: app/ui/views/setup_view.py:71
+msgid "Mod logs"
+msgstr ""
+
+#: app/ui/views/setup_view.py:72 app/ui/views/setup_view.py:132
+msgid "Appeals channel"
+msgstr ""
+
+#: app/ui/views/setup_view.py:74
+msgid "DM members about actions"
+msgstr ""
+
+#: app/ui/views/setup_view.py:76
+msgid "Appeals"
+msgstr ""
+
+#: app/ui/views/setup_view.py:79
+msgid "Appeals need DMs on, because the Appeal button is in the DM."
+msgstr ""
+
+#: app/ui/views/setup_view.py:82
+msgid "Appeals start once you pick an appeals channel."
+msgstr ""
+
+#: app/ui/views/setup_view.py:106
+msgid "I can't send messages with embeds in that channel."
+msgstr ""
+
+#: app/ui/views/setup_view.py:115
+msgid "Mod log channel"
+msgstr ""
+
+#: app/ui/views/setup_view.py:171
+msgid "Start setup"
+msgstr ""
+
+#: app/ui/views/setup_view.py:178 app/utils/consts/perm_label.py:10
+msgid "Manage Server"
+msgstr ""
+
+#: app/utils/checks/case_access.py:25
+msgid "You can't change a case about yourself."
+msgstr ""
+
+#: app/utils/checks/case_access.py:28
+msgid "You don't have the required permissions to change this case."
+msgstr ""
+
+#: app/utils/confs/enums.py:27
 msgid "Member Kicked"
 msgstr ""
 
-#: app/utils/confs/enums.py:26
+#: app/utils/confs/enums.py:27
 msgid "You were kicked"
 msgstr ""
 
-#: app/utils/confs/enums.py:27
+#: app/utils/confs/enums.py:28
 msgid "Member Banned"
 msgstr ""
 
-#: app/utils/confs/enums.py:27
+#: app/utils/confs/enums.py:28
 msgid "You were banned"
 msgstr ""
 
-#: app/utils/confs/enums.py:28
+#: app/utils/confs/enums.py:29
 msgid "Member Warned"
 msgstr ""
 
-#: app/utils/confs/enums.py:28
+#: app/utils/confs/enums.py:29
 msgid "You were warned."
 msgstr ""
 
-#: app/utils/confs/enums.py:29
+#: app/utils/confs/enums.py:30
 msgid "Member Timed Out"
 msgstr ""
 
-#: app/utils/confs/enums.py:29
+#: app/utils/confs/enums.py:30
 msgid "You were timed out."
 msgstr ""
 
-#: app/utils/confs/enums.py:30
-msgid "Warning Removed"
-msgstr ""
-
 #: app/utils/confs/enums.py:31
-msgid "Messages Purged"
+msgid "Case Deleted"
 msgstr ""
 
 #: app/utils/confs/enums.py:32
+msgid "Messages Purged"
+msgstr ""
+
+#: app/utils/confs/enums.py:33
 msgid "Member Unbanned"
+msgstr ""
+
+#: app/utils/confs/enums.py:34
+msgid "Appeal Approved"
+msgstr ""
+
+#: app/utils/confs/enums.py:35
+msgid "Appeal Declined"
+msgstr ""
+
+#: app/utils/confs/enums.py:36
+msgid "Channel Locked"
+msgstr ""
+
+#: app/utils/confs/enums.py:37
+msgid "Channel Unlocked"
 msgstr ""
 
 #: app/utils/consts/perm_label.py:4
@@ -546,7 +1081,7 @@ msgstr ""
 msgid "Manage Channels"
 msgstr ""
 
-#: app/utils/consts/perm_label.py:10
+#: app/utils/consts/perm_label.py:11
 msgid "Administrator"
 msgstr ""
 
@@ -581,11 +1116,11 @@ msgid "%(error_emoji)s Action Failed"
 msgstr ""
 
 #: app/utils/helpers/parse_time.py:50 app/utils/helpers/parse_time.py:57
-#: app/utils/helpers/parse_time.py:63
+#: app/utils/helpers/parse_time.py:63 app/utils/helpers/parse_time.py:68
 msgid "Invalid duration format"
 msgstr ""
 
-#: app/utils/helpers/parse_time.py:67
+#: app/utils/helpers/parse_time.py:70
 msgid "Duration must be greater than 0"
 msgstr ""
 
