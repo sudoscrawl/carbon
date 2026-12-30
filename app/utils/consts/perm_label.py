@@ -7,5 +7,6 @@ PERMISSION_LABELS = {
     "moderate_members": _("Timeout Members"),
     "manage_roles": _("Manage Roles"),
     "manage_channels": _("Manage Channels"),
+    "manage_guild": _("Manage Server"),
     "administrator": _("Administrator"),
 }

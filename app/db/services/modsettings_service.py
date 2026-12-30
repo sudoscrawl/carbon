@@ -36,7 +36,7 @@ class ModSettingsService:
 
     @staticmethod
     async def set_log_channel_id(
-        session: AsyncSession, guild_id: int, channel_id: int
+        session: AsyncSession, guild_id: int, channel_id: int | None
     ) -> None:
         guild_config = await ModSettingsService.get_guild_config(session, guild_id)
         guild_config.log_channel_id = channel_id
@@ -50,3 +50,12 @@ class ModSettingsService:
     async def is_mod_dm_enabled(session: AsyncSession, guild_id: int) -> bool:
         guild_config = await ModSettingsService.get_guild_config(session, guild_id)
         return guild_config.is_dm_enabled
+
+    @staticmethod
+    async def expand_reason(session: AsyncSession, guild_id: int, reason: str) -> str:
+        """Replaces a reason shortcut with its full text."""
+        config = await ModSettingsService.get_guild_config(session, guild_id)
+        for alias in config.reason_aliases:
+            if alias["name"] == reason.strip().lower():
+                return alias["reason"]
+        return reason

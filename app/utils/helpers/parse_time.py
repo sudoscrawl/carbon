@@ -62,7 +62,10 @@ def parse_duration_to_timedelta(
     if not duration_kwargs:
         return bot.embed_factory.error_embed(_("Invalid duration format"))
 
-    parsed_duration = pendulum.duration(**duration_kwargs)
+    try:
+        parsed_duration = pendulum.duration(**duration_kwargs)
+    except OverflowError:
+        return bot.embed_factory.error_embed(_("Invalid duration format"))
     if parsed_duration.total_seconds() == 0:
         return bot.embed_factory.error_embed(_("Duration must be greater than 0"))
     return parsed_duration
