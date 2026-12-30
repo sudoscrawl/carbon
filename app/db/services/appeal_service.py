@@ -1,4 +1,5 @@
 from sqlalchemy import func, select, update
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -14,9 +15,12 @@ class AppealService:
         config = await session.get(AppealSettings, guild_id)
         if config is None:
             await GuildService.get_or_create(session, guild_id)
-            config = AppealSettings(guild_id=guild_id)
-            session.add(config)
-            await session.flush()
+            await session.execute(
+                insert(AppealSettings)
+                .values(guild_id=guild_id)
+                .on_conflict_do_nothing()
+            )
+            config = await session.get_one(AppealSettings, guild_id)
         return config
 
     @staticmethod

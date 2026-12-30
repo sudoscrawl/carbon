@@ -41,16 +41,19 @@ class ManagementService:
             return
 
         if check is None:
-            deleted = len(await interaction.channel.purge(limit=count))
+            messages = await interaction.channel.purge(limit=count)
         else:
-            deleted = 0
-            async for message in interaction.channel.history(limit=500):
-                if check(message):
-                    await message.delete()
-                    deleted += 1
+            matched = 0
 
-                    if deleted >= count:
-                        break
+            def wanted(message: discord.Message) -> bool:
+                nonlocal matched
+                if matched >= count or not check(message):
+                    return False
+                matched += 1
+                return True
+
+            messages = await interaction.channel.purge(limit=500, check=wanted)
+        deleted = len(messages)
 
         embed = self.bot.embed_factory.success_embed(
             _("Deleted %(count)s messages."), count=deleted
@@ -105,7 +108,7 @@ class ManagementService:
     async def _setup(self, interaction: discord.Interaction) -> None:
         assert interaction.guild is not None
         await interaction.response.defer(ephemeral=True)
-        view = SetupView(self.bot, interaction.guild.id)
+        view = SetupView(self.bot, interaction)
         await interaction.followup.send(
             embed=await view.load(), view=view, ephemeral=True
         )

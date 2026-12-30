@@ -1,6 +1,6 @@
 import re
 from datetime import timedelta
-from typing import TYPE_CHECKING, Self
+from typing import TYPE_CHECKING, Self, cast
 
 import discord
 from discord import ButtonStyle, Interaction, ui
@@ -30,8 +30,12 @@ MAX_QUESTION_LENGTH = 45
 MAX_ANSWER_LENGTH = 800
 
 
-async def reply_error(interaction: Interaction["Carbon"], msgid: str) -> None:
-    embed = interaction.client.embed_factory.error_embed(msgid)
+def carbon(interaction: Interaction) -> "Carbon":
+    return cast("Carbon", interaction.client)
+
+
+async def reply_error(interaction: Interaction, msgid: str) -> None:
+    embed = carbon(interaction).embed_factory.error_embed(msgid)
     if interaction.response.is_done():
         await interaction.followup.send(embed=embed, ephemeral=True)
     else:
@@ -111,7 +115,7 @@ class AppealButton(
     ) -> Self:
         return cls(int(match["case_id"]))
 
-    async def callback(self, interaction: Interaction["Carbon"]) -> None:
+    async def callback(self, interaction: Interaction) -> None:
         ExecutionContext.set_context(interaction)
         async with session_maker() as session, session.begin():
             case = await session.get(CaseLog, self.case_id)
@@ -141,10 +145,10 @@ class AppealModal(ui.Modal, title=_("Appeal")):
         for text_input in self.inputs.values():
             self.add_item(text_input)
 
-    async def on_submit(self, interaction: Interaction["Carbon"]) -> None:
+    async def on_submit(self, interaction: Interaction) -> None:
         ExecutionContext.set_context(interaction)
         await interaction.response.defer(ephemeral=True, thinking=True)
-        bot = interaction.client
+        bot = carbon(interaction)
         answers = {question: item.value for question, item in self.inputs.items()}
 
         appeal_id: int | None = None
@@ -239,7 +243,7 @@ class ReviewButton(
     ) -> Self:
         return cls(match["choice"], int(match["appeal_id"]))
 
-    async def callback(self, interaction: Interaction["Carbon"]) -> None:
+    async def callback(self, interaction: Interaction) -> None:
         ExecutionContext.set_context(interaction)
         if self.approve:
             await interaction.response.defer()
@@ -266,7 +270,7 @@ class DeclineModal(ui.Modal, title=_("Decline appeal")):
         )
         self.add_item(self.note)
 
-    async def on_submit(self, interaction: Interaction["Carbon"]) -> None:
+    async def on_submit(self, interaction: Interaction) -> None:
         ExecutionContext.set_context(interaction)
         await interaction.response.defer()
         await settle(
@@ -290,7 +294,7 @@ async def review_refusal(
 
 
 async def settle(
-    interaction: Interaction["Carbon"],
+    interaction: Interaction,
     appeal_id: int,
     status: AppealStatus,
     note: str = "",
@@ -298,7 +302,7 @@ async def settle(
     """Saves the decision, undoes the action if approved, and tells the user."""
     guild = interaction.guild
     assert guild is not None
-    bot = interaction.client
+    bot = carbon(interaction)
     approved = status == AppealStatus.APPROVED
 
     try:
@@ -378,7 +382,7 @@ class QuestionsModal(ui.Modal, title=_("Appeal questions")):
         for text_input in self.inputs:
             self.add_item(text_input)
 
-    async def on_submit(self, interaction: Interaction["Carbon"]) -> None:
+    async def on_submit(self, interaction: Interaction) -> None:
         ExecutionContext.set_context(interaction)
         # Answers are stored by question, so each one must be different.
         questions = list(
@@ -388,7 +392,7 @@ class QuestionsModal(ui.Modal, title=_("Appeal questions")):
             config = await AppealService.get_config(session, self.guild_id)
             config.questions = [{"label": question} for question in questions]
 
-        factory = interaction.client.embed_factory
+        factory = carbon(interaction).embed_factory
         embed = factory.success_embed(
             _("Saved the appeal questions.")
             if questions

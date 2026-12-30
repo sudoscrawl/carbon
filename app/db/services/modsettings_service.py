@@ -1,4 +1,5 @@
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -16,16 +17,13 @@ class ModSettingsService:
 
         if not guild_config:
             await GuildService.get_or_create(session, guild_id)
-            guild_config = ModSettings(guild_id=guild_id)
-            session.add(guild_config)
-            try:
-                await session.flush()
-            except IntegrityError:
-                await session.rollback()
-                result = await session.execute(
-                    select(ModSettings).where(ModSettings.guild_id == guild_id)
-                )
-                return result.scalar_one()
+            await session.execute(
+                insert(ModSettings).values(guild_id=guild_id).on_conflict_do_nothing()
+            )
+            result = await session.execute(
+                select(ModSettings).where(ModSettings.guild_id == guild_id)
+            )
+            return result.scalar_one()
 
         return guild_config
 

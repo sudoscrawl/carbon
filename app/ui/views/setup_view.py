@@ -1,3 +1,4 @@
+import contextlib
 from typing import TYPE_CHECKING
 
 import discord
@@ -18,10 +19,12 @@ if TYPE_CHECKING:
 class SetupView(ui.View):
     """One panel with every setting. Each choice saves right away."""
 
-    def __init__(self, bot: "Carbon", guild_id: int) -> None:
+    def __init__(self, bot: "Carbon", interaction: Interaction) -> None:
         super().__init__(timeout=300)
         self.bot = bot
-        self.guild_id = guild_id
+        assert interaction.guild is not None
+        self.interaction = interaction
+        self.guild_id = interaction.guild.id
         self.log_channel_id: int | None = None
         self.appeal_channel_id: int | None = None
         self.dm_enabled = True
@@ -86,7 +89,14 @@ class SetupView(ui.View):
         ExecutionContext.set_context(interaction)
         return True
 
-    async def _refresh(self, interaction: Interaction) -> None:
+    async def on_timeout(self) -> None:
+        for item in self.children:
+            if isinstance(item, (ui.Button, ui.ChannelSelect)):
+                item.disabled = True
+        with contextlib.suppress(discord.HTTPException):
+            await self.interaction.edit_original_response(view=self)
+
+    async def refresh(self, interaction: Interaction) -> None:
         await interaction.response.edit_message(embed=await self.load(), view=self)
 
     async def _picked_channel(
@@ -124,7 +134,7 @@ class SetupView(ui.View):
             await GuildCache.set_modlog_channel_id(
                 self.bot, session, self.guild_id, channel_id
             )
-        await self._refresh(interaction)
+        await self.refresh(interaction)
 
     @ui.select(
         cls=ui.ChannelSelect,
@@ -140,7 +150,7 @@ class SetupView(ui.View):
         async with session_maker() as session, session.begin():
             config = await AppealService.get_config(session, self.guild_id)
             config.log_channel_id = channel_id
-        await self._refresh(interaction)
+        await self.refresh(interaction)
 
     @ui.button(style=ButtonStyle.secondary, label=_("Turn DMs off"), row=2)
     async def toggle_dm(self, interaction: Interaction, _button: ui.Button) -> None:
@@ -148,7 +158,7 @@ class SetupView(ui.View):
             await GuildCache.set_dm_enabled(
                 self.bot, session, self.guild_id, not self.dm_enabled
             )
-        await self._refresh(interaction)
+        await self.refresh(interaction)
 
     @ui.button(style=ButtonStyle.secondary, label=_("Turn appeals off"), row=2)
     async def toggle_appeals(
@@ -157,7 +167,7 @@ class SetupView(ui.View):
         async with session_maker() as session, session.begin():
             config = await AppealService.get_config(session, self.guild_id)
             config.is_enabled = not self.appeals_enabled
-        await self._refresh(interaction)
+        await self.refresh(interaction)
 
 
 class WelcomeView(ui.View):
@@ -179,7 +189,7 @@ class WelcomeView(ui.View):
                 ephemeral=True,
             )
             return
-        view = SetupView(self.bot, interaction.guild.id)
+        view = SetupView(self.bot, interaction)
         await interaction.response.send_message(
             embed=await view.load(), view=view, ephemeral=True
         )

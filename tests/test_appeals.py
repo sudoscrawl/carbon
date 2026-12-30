@@ -243,5 +243,5 @@ async def test_cards_render(maker, bot):
     assert values["Appeal"] == "Waiting for review"
     assert "100% spam" in values["Earlier reasons"]
 
-    embed = await SetupView(bot, GUILD).load()
+    embed = await SetupView(bot, Mock(guild=Mock(id=GUILD))).load()
     assert f"<#{CHANNEL}>" in [f.value for f in embed.fields]

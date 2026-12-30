@@ -1,3 +1,5 @@
+from unittest.mock import AsyncMock
+
 import pytest
 
 from app.bot import Carbon
@@ -18,3 +20,18 @@ async def test_every_command_loads_and_fits_discords_limits():
             assert parameter.description != "…", command.qualified_name
     for command in bot.tree.get_commands():
         assert command.to_dict(bot.tree)
+
+
+@pytest.mark.asyncio
+async def test_startup_syncs_once_and_stops_on_a_broken_extension():
+    bot = Carbon()
+    bot.tree.sync = AsyncMock()
+    await bot.setup_hook()
+    bot.tree.sync.assert_awaited_once()
+
+    broken = Carbon()
+    broken.tree.sync = AsyncMock()
+    broken.load_extension = AsyncMock(side_effect=ImportError)
+    with pytest.raises(ImportError):
+        await broken.setup_hook()
+    broken.tree.sync.assert_not_awaited()

@@ -21,7 +21,7 @@ from app.utils.core.redis import redis_client
 from app.utils.helpers.embed_factory import EmbedFactory
 
 
-class Carbon(commands.Bot):
+class Carbon(commands.AutoShardedBot):
     """The main bot class for Carbon.
 
     Attributes:
@@ -38,7 +38,7 @@ class Carbon(commands.Bot):
 
         Args:
             debug (bool): Whether to enable debug mode.
-            **kwargs: Additional keyword arguments for commands.Bot.
+            **kwargs: Additional keyword arguments for commands.AutoShardedBot.
         """
         self.i18n = I18nManager()
         self.embed_factory = EmbedFactory(self.i18n)
@@ -77,6 +77,7 @@ class Carbon(commands.Bot):
         await self.init_i18n()
         self.tree.add_check(not_bot)
         self.tree.on_error = self.app_command_error
+        await self.tree.sync()
         self.logger.info("Setup completed, starting bot")
 
     async def init_i18n(self) -> None:
@@ -101,7 +102,10 @@ class Carbon(commands.Bot):
         await engine.dispose()
 
     async def setup_modules(self) -> None:
-        """Recursively loads extensions from the predefined directories."""
+        """Recursively loads extensions from the predefined directories.
+
+        A broken extension stops the startup, so commands never go missing quietly.
+        """
         groups = ["app/modules/listeners", "app/modules/commands"]
 
         for group in groups:
@@ -111,11 +115,8 @@ class Carbon(commands.Bot):
                         path = os.path.relpath(os.path.join(root, file), group)
                         extension = f"{group.replace('/', '.')}.{path[:-3].replace(os.sep, '.')}"
 
-                        try:
-                            await self.load_extension(extension)
-                            self.logger.info(f"Loaded extension: {extension}")
-                        except Exception as e:
-                            self.logger.error(f"Failed to load {extension}: {e}")
+                        await self.load_extension(extension)
+                        self.logger.info(f"Loaded extension: {extension}")
 
     async def app_command_error(
         self, interaction: discord.Interaction, error: app_commands.AppCommandError
