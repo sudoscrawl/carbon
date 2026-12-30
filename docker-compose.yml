@@ -16,7 +16,7 @@ services:
 
   # Only started with `--profile local`, so a hosted database keeps working.
   postgres:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     profiles: [local]
     environment:
       POSTGRES_USER: carbon
