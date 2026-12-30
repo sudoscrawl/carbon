@@ -13,7 +13,9 @@ class Management(commands.Cog):
         self.service = ManagementService(self.bot)
 
     purge = app_commands.Group(
-        name="purge", description=app_commands.locale_str(_("Delete messages in bulk."))
+        name="purge",
+        description=app_commands.locale_str(_("Delete messages in bulk.")),
+        guild_only=True,
     )
 
     @purge.command(
@@ -95,6 +97,7 @@ class Management(commands.Cog):
             _("Set a channel to receive moderation logs.")
         ),
     )
+    @app_commands.guild_only()
     @app_commands.checks.has_permissions(manage_guild=True)
     @app_commands.describe(
         channel=app_commands.locale_str(_("The channel to receive logs."))

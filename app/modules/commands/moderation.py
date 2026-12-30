@@ -6,6 +6,9 @@ from app.bot import Carbon
 from app.i18n.marker import _
 from app.services.commands.moderation import ModCmdService
 
+# Fits every place a reason is shown: embeds, the edit form and the audit log.
+Reason = app_commands.Range[str, 1, 500]
+
 
 class Moderation(commands.Cog):
     def __init__(self, bot: Carbon) -> None:
@@ -29,7 +32,7 @@ class Moderation(commands.Cog):
         self,
         interaction: discord.Interaction,
         target: discord.Member,
-        reason: str = "No reason provided.",
+        reason: Reason = "No reason provided.",
     ):
         await self.service._kick(interaction, target, reason)
 
@@ -50,7 +53,7 @@ class Moderation(commands.Cog):
         self,
         interaction: discord.Interaction,
         target: discord.Member,
-        reason: str = "No reason provided.",
+        reason: Reason = "No reason provided.",
     ):
         await self.service._ban(interaction, target, reason)
 
@@ -73,7 +76,7 @@ class Moderation(commands.Cog):
         self,
         interaction: discord.Interaction,
         user_id: str,
-        reason: str = "No reason provided.",
+        reason: Reason = "No reason provided.",
     ):
         await self.service._unban(interaction, user_id, reason)
 
@@ -98,7 +101,7 @@ class Moderation(commands.Cog):
         interaction: discord.Interaction,
         target: discord.Member,
         duration: str,
-        reason: str = "No reason provided.",
+        reason: Reason = "No reason provided.",
     ):
         await self.service._timeout(interaction, target, duration, reason)
 
@@ -118,7 +121,7 @@ class Moderation(commands.Cog):
         self,
         interaction: discord.Interaction,
         target: discord.Member,
-        reason: str = "No reason provided.",
+        reason: Reason = "No reason provided.",
     ):
         await self.service._warn(interaction, target, reason)
 
