@@ -1,6 +1,7 @@
 import discord
 
 from app.bot import Carbon
+from app.db.cache.guild_cache import GuildCache
 from app.db.services.guild_service import GuildService
 from app.db.session import session_maker
 
@@ -16,3 +17,4 @@ class Service:
     async def _guild_leave(self, guild: discord.Guild) -> None:
         async with session_maker() as session, session.begin():
             await GuildService.del_guild(session, guild.id)
+        await GuildCache.clear(self.bot, guild.id)
