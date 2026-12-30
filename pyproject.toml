@@ -28,3 +28,5 @@ dev = [
     "ruff>=0.17.1",
 ]
 
+[tool.pytest.ini_options]
+pythonpath = ["."]
