@@ -28,7 +28,7 @@ jobs:
       REDIS_PORT: 6379
       REDIS_PASSWORD: test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen
       - run: uv run ruff check .
