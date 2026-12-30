@@ -3,12 +3,13 @@ from typing import Any
 import discord
 from discord.ext import commands
 
+from app._version import __version__
 from app.bot import Carbon
 from app.i18n.marker import _
 from app.ui.views.help_view import HelpView
 from app.ui.views.invite_view import InviteView
 from app.utils.consts.branding import CARBON_LOGO, JUNGLE_GREEN
-from app._version import __version__
+
 
 class GeneralService:
     def __init__(self, bot: Carbon) -> None:
@@ -62,8 +63,8 @@ class GeneralService:
                 | None
             ) = None
 
-            for app_cmd in self.bot.tree.get_commands():
-                if app_cmd.name == command:
+            for app_cmd in self.bot.tree.walk_commands():
+                if app_cmd.qualified_name == command:
                     cmd_obj = app_cmd
                     break
 
@@ -109,7 +110,7 @@ class GeneralService:
                         params.append(f"<{param.name}>")
                     else:
                         params.append(f"[{param.name}]")
-                usage = f"> `/{cmd_obj.name} {' '.join(params)}`"
+                usage = f"> `/{cmd_obj.qualified_name} {' '.join(params)}`"
             elif isinstance(cmd_obj, commands.Command):
                 params = []
                 for name, param in cmd_obj.clean_params.items():
