@@ -86,7 +86,7 @@ class SetupView(ui.View):
         ExecutionContext.set_context(interaction)
         return True
 
-    async def _refresh(self, interaction: Interaction) -> None:
+    async def refresh(self, interaction: Interaction) -> None:
         await interaction.response.edit_message(embed=await self.load(), view=self)
 
     async def _picked_channel(
@@ -124,7 +124,7 @@ class SetupView(ui.View):
             await GuildCache.set_modlog_channel_id(
                 self.bot, session, self.guild_id, channel_id
             )
-        await self._refresh(interaction)
+        await self.refresh(interaction)
 
     @ui.select(
         cls=ui.ChannelSelect,
@@ -140,7 +140,7 @@ class SetupView(ui.View):
         async with session_maker() as session, session.begin():
             config = await AppealService.get_config(session, self.guild_id)
             config.log_channel_id = channel_id
-        await self._refresh(interaction)
+        await self.refresh(interaction)
 
     @ui.button(style=ButtonStyle.secondary, label=_("Turn DMs off"), row=2)
     async def toggle_dm(self, interaction: Interaction, _button: ui.Button) -> None:
@@ -148,7 +148,7 @@ class SetupView(ui.View):
             await GuildCache.set_dm_enabled(
                 self.bot, session, self.guild_id, not self.dm_enabled
             )
-        await self._refresh(interaction)
+        await self.refresh(interaction)
 
     @ui.button(style=ButtonStyle.secondary, label=_("Turn appeals off"), row=2)
     async def toggle_appeals(
@@ -157,7 +157,7 @@ class SetupView(ui.View):
         async with session_maker() as session, session.begin():
             config = await AppealService.get_config(session, self.guild_id)
             config.is_enabled = not self.appeals_enabled
-        await self._refresh(interaction)
+        await self.refresh(interaction)
 
 
 class WelcomeView(ui.View):
